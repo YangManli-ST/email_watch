@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mailwatch"
+version = "0.4.0"
+description = "邮件监控与智能分类系统：IMAP 增量采集、规则与 LLM 混合分类、LangGraph 邮件智能体、可视化日报与登录看板"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+    "python-dotenv>=1.0",
+    "langgraph>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+mailwatch = "mailwatch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

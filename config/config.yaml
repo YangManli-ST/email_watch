@@ -1,0 +1,56 @@
+accounts:
+  - name: "163"
+    host: "imap.163.com"
+    port: 993
+    username: "m17837606158@163.com"
+    folder: "INBOX"
+    token_env: "MAIL_163_TOKEN"
+  # 暂未配置 QQ 账号，先注释；拿到授权码并填好 MAIL_QQ_TOKEN 后取消注释
+  # - name: "qq"
+  #   host: "imap.qq.com"
+  #   port: 993
+  #   username: "your_name@qq.com"
+  #   folder: "INBOX"
+  #   token_env: "MAIL_QQ_TOKEN"
+
+sync:
+  batch_size: 50
+  retry_times: 3
+  backoff_base: 2
+
+classify:
+  body_max_chars: 1500
+  batch_size: 5
+  timeout_seconds: 30
+
+llm:
+  provider: "qwen"
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  model: "qwen4-max"
+  # qwen4-max 默认开启深度思考；邮件分类关闭以降低 token 消耗、稳定 JSON 输出
+  enable_thinking: false
+  api_key_env: "LLM_API_KEY"
+
+# 智能体（LangGraph 编排；四类规划：邮件解析 / 客户跟进 / 邮件生成 / 风险评估）
+# 当前启用前三类：
+# - 邮件解析智能体：对重要、通知类邮件提取摘要、要点、行动项、时间、关键数据与建议
+# - 客户跟进智能体：对全部已同步邮件识别商机（求职机会 + 商务机会），抽取商机画像、风险提示与跟进计划
+# - 邮件生成智能体：按需为来信起草回复草稿（主题、正文、要点与发送前注意事项），只出草稿不发送
+agents:
+  # agents.enabled 为 true 时，同步邮件后自动生成智能解读、识别商机并评估风险（邮件草稿始终按需生成，不会自动批量起草）
+  enabled: true
+  # 单封邮件输出校验失败时最多向模型尝试的次数（含首次）
+  max_attempts: 2
+  # 智能体单次模型请求超时（秒）
+  timeout_seconds: 60
+
+report:
+  output_dir: "reports"
+  top_senders: 10
+
+database:
+  path: "data/mailwatch.db"
+
+log:
+  level: "INFO"
+  dir: "logs"

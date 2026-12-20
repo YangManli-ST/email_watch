@@ -1,0 +1,44 @@
+spam_keywords:
+  - "代开发票"
+  - "刷单兼职"
+  - "博彩"
+
+important_patterns:
+  - "验证码"
+  - "账单"
+  - "面试通知"
+
+whitelist_domains:
+  - "example-bank.com"
+
+blacklist_domains:
+  - "spam-sender.example"
+
+promo_markers:
+  - "退订"
+  - "unsubscribe"
+
+# 可执行/脚本类附件：命中即判垃圾（不因标题含“通知/账单/验证码”等字样而判重要）
+dangerous_attachment_extensions:
+  - ".exe"
+  - ".bat"
+  - ".cmd"
+  - ".com"
+  - ".pif"
+  - ".scr"
+  - ".js"
+  - ".jse"
+  - ".vbs"
+  - ".vbe"
+  - ".wsf"
+  - ".wsh"
+  - ".ps1"
+  - ".msi"
+  - ".msp"
+  - ".jar"
+  - ".lnk"
+  - ".hta"
+  - ".iso"
+  - ".img"
+
+confidence_threshold: 0.7
